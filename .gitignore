@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.trace
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz

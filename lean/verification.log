@@ -1,0 +1,25 @@
+﻿replaying UniversalCMCollapse with --fresh (exit 0)
+replaying SubexponentialCM with --fresh
+'UniversalCMCollapse.QuadOrd.norm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.QuadOrd.norm_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.phi_hermitian_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.ideal_invertible_of_coprime_mn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.quadratic_line_class_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.lines_norm_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.kernel_row1_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.kernel_row2_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.eval_conjB_dvd_implies_dvd_Asq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.frobenius_pin_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.frobenius_pin_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.collision_divisibility_c11_c21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.universal_cm_injectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.quadratic_nondegenerate_mod_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.projective_lll_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.two_inert_implies_B_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCMCollapse.effective_beats_sqrt8_at_828_1000' does not depend on any axioms
+'UniversalCMCollapse.siegel_beats_all_three_frontiers' does not depend on any axioms
+'SubexponentialCM.shift_absorption_z1_exp' depends on axioms: [propext, Quot.sound]
+'SubexponentialCM.exists_collision_free_r2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubexponentialCM.batched_wiedemann_pass_bound' depends on axioms: [propext, Quot.sound]
+'SubexponentialCM.beta_max_gt_10146' does not depend on any axioms
+'SubexponentialCM.batched_wiedemann_tradeoff_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
