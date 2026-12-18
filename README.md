@@ -29,10 +29,10 @@ Eliminates the 4D abelian-scheme wrapper (`FourfoldSumBridge` / genus-4 Siegel m
 3. **Class-Independent Splitting Injectivity & Exact Weight-2 Density:** The map $`(A, B) \mapsto -A / (2\bar{B}(\lambda)) \bmod \ell`$ is **100% injective** (`universal_cm_injectivity`), and its exact cardinality is
 
    ```math
-   R_{\mathrm{split}}(D, \ell) = \frac{1}{2 w_D} \sum_{C \in \mathrm{Cl}(\mathcal{O}_E)} \Big(r_{Q_C \oplus Q_C}(\ell) - 2 r_{Q_C}(\ell)\Big) \sim \frac{2\pi h(-D)}{D}\,\ell = \frac{2 L(1, \chi_{-D})}{\sqrt{D}}\,\ell
+   R_{\mathrm{split}}(D, \ell) = \frac{1}{2 w_D} \sum_{C \in \mathrm{Cl}(\mathcal{O}_E)} \Big(r_{Q_C \oplus Q_C}(\ell) - 2 r_{Q_C}(\ell)\Big)
    ```
 
-   with strictly positive local densities at every prime $`q`$.
+   with all-$`\ell`$ average $`\frac{2\pi^2 h(-D)}{w_D D}\,\ell = \frac{\pi L(1, \chi_{-D})}{\sqrt{D}}\,\ell`$, split-prime Eisenstein main term $`\frac{12 h(-D)}{w_D \varphi(D)}(\ell + 1)`$ for odd prime $`D`$ (dividing out $`\zeta(2) = \pi^2/6`$), and strictly positive local densities at every prime $`q`$.
 
 | CM Regime | Prior 0-Bridge Frontier (Dec 17, 2026) | **Theorem 2 (0-Bridge, Zero 4D Schemes)** |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ This runs all 7 independent verification scripts:
 1. `verify_nonprincipal_mpmath60.py` — 60-digit `mpmath` complex 2D theta factorization for $`D = 20`$ ($`h = 2`$), non-principal $`\ell = 23`$, non-principal $`\mathfrak{a} = (15, -10 + 2\sqrt{-5})`$ (`max_rel_err = 1.24e-59`, line vanishing `2.2e-63`).
 2. `verify_universal_cm_ecdlp_e2e.py` — 13/13 blind end-to-end $`\mathbb{F}_p/\mathbb{F}_{p^k}`$ discrete-log recoveries (all 8 Hayashida–Nishi orders, $`h = 2, 3`$, non-maximal $`f_E = 2`$, shifted recovery, and a real prime-order curve `#E(F_p) = 83` over $`\mathbb{F}_{p^2}, \mathbb{F}_{p^3}`$).
 3. `verify_weight2_formula_and_parity.py` — 12/12 exact integer weight-2 convolution matches + complete $`D \le 100`$ Hayashida–Nishi scan.
-4. `audit_ab_density_and_injectivity.py` — 0 collisions across $`> 20{,}000`$ solutions ($`D \in [3, 1007]`$, $`\ell \le 8017`$), matching $`2\pi h(-D)/D`$ to 4 digits.
+4. `audit_ab_density_and_injectivity.py` — 0 collisions across $`> 20{,}000`$ solutions ($`D \in [3, 1007]`$, $`\ell \le 8017`$), matching the exact split-prime Eisenstein main term $`\frac{12 h(-D)}{w_D \varphi(D)}\ell`$ (odd prime $`D`$).
 5. `audit_local_obstructions.py` — 0 local obstructions across all $`D \le 200`$ (both $`\ell \equiv 1, 3 \pmod 4`$, including $`16 \mid D`$).
 6. `audit_referee_3points.py` — adversarial $`r \mid m`$ real-curve check + matched 128-bit sign-free 3D LLL CRT benchmark ($`D = 3`$ vs. $`D = 9063 = 3^2 \cdot 1007`$, $`h = 90, f_E = 3`$).
 7. `verify_theorem1_lowspace.py` — Theorem 1 end-to-end low-space Batched Wiedemann CM ECDLP + 50-digit `mpmath` audit.

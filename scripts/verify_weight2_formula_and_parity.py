@@ -4,7 +4,8 @@ Verify:
   1. Exact weight-2 identity: R_split(D, l) == (w_D / 2) * sum_{C in Cl(O_D)} sum_{m=1}^{l-1} r_C(m) * r_C(l - m)
      across D = 3, 4, 7, 8, 11, 12, 15, 16, 19, 20, 23, 24, 31, 43, 67, 163!
   2. Exact list of discriminants D <= 100 with 100% coverage (R_split(D, l) == l - 1).
-  3. Exact Eisenstein main term ratio R_split(D, l) / (2*pi*h(-D)*l / D) — check for any local factor at p | D!
+  3. Exact all-l average (2*pi^2*h(-D)/(w_D*D))*l = (pi*L(1,chi_{-D})/sqrt(D))*l AND
+     exact split-prime Eisenstein main term (12*h(-D)/(w_D*phi(D)))*(l + 1) for odd prime D!
 """
 import math
 import numpy as np
@@ -117,15 +118,26 @@ for D in range(3, 101):
         print(f"  100% COVERAGE D = {D:3d} (h={len(reduced_forms(D))}): primes={primes}, ratios={ratios}")
 print(f"Complete list of D <= 100 with 100% coverage: {full_cov}")
 
-print("\n=== 3. CHECKING LOCAL FACTORS IN R_split(D, l) / (2*pi*h(-D)*l / D) AT l ~ 3000 ===")
-for D in [11, 19, 20, 23, 31, 35, 40, 43, 51, 52, 55, 56, 67, 84, 88, 91, 115, 163, 251, 503]:
-    if D % 4 not in (0, 3): continue
+print("\n=== 3. VERIFYING EXACT ALL-l AVERAGE 2*pi^2*h(-D)/(w_D*D) AND SPLIT-PRIME MAIN TERM 12*h(-D)/(w_D*phi(D)) ===")
+for D in [3, 4, 7, 8, 11, 15, 19, 23, 31, 43]:
     forms = reduced_forms(D)
     h = len(forms)
+    wD = 6 if D == 3 else (4 if D == 4 else 2)
+    L = 600
+    tot = np.zeros(L + 1, dtype=np.int64)
+    for (a, b, c) in forms:
+        cnt = r_form_array(a, b, c, L)
+        for lv in range(1, L + 1):
+            tot[lv] += int(np.dot(cnt[1:lv], cnt[lv-1:0:-1]))
+    avg_all = float(np.mean([tot[lv] / (2 * wD * lv) for lv in range(300, L + 1)]))
+    geom_pred = 2.0 * (math.pi ** 2) * h / (wD * D)
+    assert abs(avg_all / geom_pred - 1.0) < 0.02, f"All-l average mismatch for D={D}"
     l = 3001
     while not (is_prime(l) and pow((-D) % l, (l - 1) // 2, l) == 1):
         l += 1
     r_ab = count_AB_sols(D, l)
-    pred = 2 * math.pi * h * l / D
-    # Also check how many prime factors D has (genus number 2^{t-1})!
-    print(f"D={D:3d} (mod8={D%8}) h={h:2d} l={l:4d} | R_AB={r_ab:4d} | 2pi*h*l/D={pred:7.1f} | ratio = {r_ab/pred:.4f}")
+    if is_prime(D):
+        prime_pred = (12.0 * h / (wD * (D - 1))) * (l + 1)
+        print(f"D={D:3d} h={h:2d} w={wD} | all-l avg/geom = {avg_all/geom_pred:.4f} | split l={l}: R_AB={r_ab:4d} vs 12h(l+1)/(w(D-1))={prime_pred:7.1f} (ratio={r_ab/prime_pred:.4f})")
+    else:
+        print(f"D={D:3d} h={h:2d} w={wD} | all-l avg/geom = {avg_all/geom_pred:.4f} | split l={l}: R_AB={r_ab:4d}")
