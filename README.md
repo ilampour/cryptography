@@ -46,9 +46,21 @@ Eliminates the 4D abelian-scheme wrapper (`FourfoldSumBridge` / genus-4 Siegel m
 
 Breaks `kzoacn/math`'s $`D \le 2^{O(\sqrt{n})}`$ deterministic CM barrier up to all subexponential discriminants $`0 < D \le 2^{\beta X}`$ ($`\beta < \sqrt{12} - \sqrt{6} \approx 1.0146`$), achieving **unconditional deterministic** worst-case bit time $`2^{(\sqrt{6} + \beta + o(1))X} < 2^{\sqrt{12} X}`$ and working space $`2^{(\max(\beta, 4\beta - \sqrt{6}) + o(1))X}`$ (strictly linear in $`D`$ for all $`\beta \le \sqrt{6}/3 \approx 0.8165`$) via unified $`r = 2`$ shift absorption, even-part nonsingular $`K^+`$, and batched deterministic Wiedemann.
 
-### Honest Cryptanalytic Note
+### Cryptographic Impact on Current Curves
 
-**256-bit curves (`secp256k1`, NIST P-256, BN254, BLS12-381) remain completely safe today:** the core 1D lattice-Gaussian summation engine ("Engine B") retains its $`> 2^{135}`$ parity floor ($`\sim 2^{169}`$ to $`2^{313}`$ at 256 bits). Practical crossover against Pollard's rho occurs at ~450–1,600-bit subgroup orders (e.g., dropping 1024-bit non-pairing CM curves from 512-bit security to ~405-bit security, and ~288-bit at the Engine B floor).
+**256-bit curves (`secp256k1`, NIST P-256, BN254, BLS12-381) remain completely safe today:** the core 1D lattice-Gaussian summation engine ("Engine B") retains its $`> 2^{135}`$ parity floor ($`\sim 2^{169}`$ to $`2^{313}`$ operations at 256 bits), well above Pollard's rho ($`2^{128}`$). Practical crossover against Pollard's rho occurs around 450–1,600-bit subgroup orders, lowering the classical security ceiling on **large non-pairing CM curves** and **high-embedding-degree CM pairing curves** where $`\mathbb{F}_{q^k}^*`$ exceeds the exTNFS threshold:
+
+| Curve Category | Base Field $`\log_2(q)`$ | Prior Classical Security | **Updated Classical Security (This Paper)** | Verdict |
+| :--- | :---: | :--- | :--- | :--- |
+| **Standard 256–384-bit curves** (`secp256k1`, P-256, P-384, BN254, BLS12-381) | 256 – 384 bits | 128 – 192 bits (Pollard's rho / exTNFS) | **Unchanged** *(Engine B floor $`> 2^{135}`$, concrete $`\sim 2^{169}`$–$`2^{313}`$ at 256 bits)* | **Safe today** *(unchanged)* |
+| **Non-pairing CM curves** *(large/random $`k`$; small/subexp. $`D`$)* | 512 – 1024 bits | 256 – 512 bits (Pollard's rho $`\sqrt{r}`$) | **~200 – 405 bits** *(0-bridge $`L_\ell[1/2, 2]`$; Engine B floor ~198 – 288 bits)* | **Loses 50 – 107+ bits of classical margin** *(no longer meets a 256-bit target at 512 bits; random non-CM curves like Ed448/E-521 stay at Pollard's rho)* |
+| **High-$`k`$ CM pairing curves** (BLS24 / BLS48 with $`r \ge 512`$ bits) | 512 – 1024 bits | 256 – 512 bits (rho / exTNFS) | **~200 – 405 bits** *(Theorem 2 overtakes exTNFS once $`\mathbb{F}_{q^k}^*`$ is large)* | **Upper security ceiling reduced** *(cannot reach 256–512-bit classical security via CM curves)* |
+| MNT4 / MNT6 ($`k = 4, 6`$) | 512 bits | ~75 – 95 bits ($`\mathbb{F}_{q^4}`$ is 2,048 bits) | **~75 – 95 bits** *(unchanged — exTNFS on $`\mathbb{F}_{q^4}`$ dominates)* | Unsafe for production *(unchanged)* |
+| MNT4 / MNT6 ($`k = 4, 6`$) | 1024 bits | ~120 – 145 bits ($`\mathbb{F}_{q^4}`$ is 4,096 bits; $`\mathbb{F}_{q^6}`$ is 6,144 bits) | **~120 – 145 bits** *(unchanged — exTNFS beats Theorem 2's ~405 bits)* | Meets ~128-bit target *(unchanged)* |
+| BLS12 / BN ($`k = 12`$) | 512 – 1024 bits | ~140 – 200+ bits ($`\mathbb{F}_{q^{12}}`$ is 6,144 – 12,288 bits) | **~140 – 200+ bits** *(unchanged — exTNFS on $`\mathbb{F}_{q^{12}}`$ dominates)* | Very safe classically *(unchanged)* |
+| Supersingular Type-A ($`k = 2`$, SS512 / SS1024) | 512 – 1024 bits | ~60 – 80 bits ($`\mathbb{F}_{q^2}`$ is 1,024 – 2,048 bits) | **~60 – 80 bits** *(unchanged — NFS on $`\mathbb{F}_{q^2}`$ dominates)* | Broken / Unsafe *(unchanged)* |
+
+> **Note:** Small-embedding-degree pairing curves (`MNT4/6`, `BN`, `BLS12`, `SS512/1024`) were already bottlenecked by exTNFS/NFS in $`\mathbb{F}_{q^k}^*`$ (~60–200 bits), which remains faster than 0-bridge $`L_\ell[1/2, 2]`$ (~200–405 bits). Random non-CM curves (`Ed448`, `E-521`, NIST `P-521`, where $`D \sim q`$) are unaffected by CM-specific collapses. Theorem 2 removes the $`> 2^{10^{1000}}`$ 4D abelian-scheme barrier across **all** ordinary CM discriminants (not just $`D = 3`$), directly lowering the classical security ceiling of 512–1024-bit CM curves.
 
 ---
 
